@@ -1,5 +1,9 @@
 # japanese-test-v4 — 배재중학교 수행평가 플랫폼 표준 템플릿
 
+> **2026-12-22부터 `index.html`, `teacher.html`, `vercel.json`은 수행평가 공통 틀에서 만든 결과입니다.**
+> 원본은 `D:\Claude\workspace\claudeoutputs\수행평가_공통틀`이며 `node build.mjs v4`로 만듭니다. 이 저장소에서 두 화면을 직접 고치지 마세요.
+> `scripts/build_app.mjs`는 이전 화면을 만드는 스크립트입니다. 실행하면 새 화면을 옛 화면으로 덮어쓰므로 쓰지 않습니다.
+
 2026학년도 2학기 2차 생활일본어 수행평가(3·4·5단원 문화 53문항) 웹앱·인쇄물·보안 백엔드 패키지이자, 향후 수행평가 자료 및 플랫폼 제작의 공식 기준(Baseline SSOT)입니다.
 
 - **운영 URL**: https://japanese-test-v4.vercel.app
