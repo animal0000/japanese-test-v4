@@ -241,6 +241,7 @@ function renderHome() {
 }
 
 function startPractice(key, only) {
+  $('lFind').value = ''; // 다른 단원으로 바꾸면 앞에서 찾던 말은 비운다
   const ids = only || (key === 'review' ? [...review] : null);
   const f = EXAM.filters.find(x => x.key === key) || {};
   const pool = ids ? EXAM.questions.filter(q => ids.includes(q.id)) : EXAM.questions;
@@ -284,7 +285,7 @@ function drawList() {
     .sort((a, b) => EXAM.rank[a.id] - EXAM.rank[b.id])
     .filter(x => !find || (x.prompt + ' ' + x.label + (open ? ' ' + x.answer : '')).toLowerCase().includes(find));
   $('lCount').textContent = `${rows.length}문항`;
-  $('lItems').innerHTML = rows.map(x => `<button data-at="${x.i}"><span class="small mut">${escapeHtml(x.label)}</span><span lang="${x.lang?.[0] || 'ko'}">${escapeHtml(x.prompt)}</span>${open ? `<span class="ans" lang="${x.lang?.[1] || 'ko'}">${escapeHtml(x.answer)}</span>` : ''}</button>`).join('') || '<p class="mut" style="padding:16px 4px">맞는 문항이 없습니다.</p>';
+  $('lItems').innerHTML = rows.map(x => `<button data-at="${x.i}"><span class="small mut">${escapeHtml(x.label)}</span><span lang="${x.lang?.[0] || 'ko'}">${escapeHtml(x.prompt)}</span>${open ? `<span class="ans" lang="${x.lang?.[1] || 'ko'}">${escapeHtml(x.answer)}</span>` : ''}</button>`).join('') || `<div style="padding:16px 4px"><p class="mut">찾는 말에 맞는 문항이 없습니다.</p><button class="btn" data-clear style="margin-top:10px">검색 지우기</button></div>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-filter]');
@@ -309,6 +310,7 @@ $('pKnow').onclick = () => mark(false);
 $('lFind').oninput = drawList;
 $('lShow').onchange = drawList;
 $('lItems').onclick = e => {
+  if (e.target.closest('[data-clear]')) { $('lFind').value = ''; drawList(); $('lFind').focus(); return; }
   const b = e.target.closest('[data-at]');
   if (!b) return;
   step(Number(b.dataset.at));
